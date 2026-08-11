@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS | Security: The Nexus Way</title>
+  <meta name="description" content="Nexus delivers cutting-edge private security solutions. Surveillance, access control, and 24/7 monitoring to safeguard what matters most." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <style>
+    :root {
+      --navy: #0b1426;
+      --navy-light: #121e36;
+      --navy-dark: #070e1a;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-light: #3b82f6;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.12);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      padding: 18px 0;
+    }
+
+    .navbar.scrolled {
+      background: rgba(11, 20, 38, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--blue), #60a5fa);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 50%, #0f1c35 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge span {
+      width: 6px;
+      height: 6px;
+      background: var(--blue-light);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .hero-tagline {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-tagline i {
+      color: var(--blue-light);
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      width: 480px;
+      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.4));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* Delivering Solutions */
+    .solutions-header {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 70px;
+    }
+
+    .solutions-header .section-desc {
+      max-width: none;
+    }
+
+    /* Feature rows */
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .feature-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-row.reverse {
+      direction: rtl;
+    }
+
+    .feature-row.reverse > * {
+      direction: ltr;
+    }
+
+    .feature-content h3 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-content p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .feature-list li i {
+      color: var(--blue);
+      font-size: 0.85rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .feature-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-image img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+    }
+
+    .feature-image.drone img {
+      object-fit: contain;
+      background: var(--gray-50);
+      padding: 30px;
+      height: 320px;
+    }
+
+    /* Stats card */
+    .stats-card {
+      display: flex;
+      gap: 0;
+      background: var(--blue);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 24px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.3);
+    }
+
+    .stat-item {
+      flex: 1;
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--white);
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item .label {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .stat-item .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    /* Monitoring section */
+    .monitoring {
+      text-align: center;
+      background: var(--gray-50);
+    }
+
+    .monitoring .section-title {
+      margin: 0 auto 16px;
+    }
+
+    .monitoring .section-desc {
+      margin: 0 auto 40px;
+      max-width: 580px;
+    }
+
+    .monitoring-image {
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .monitoring-image img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+    }
+
+    /* Integrated + Trusted */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .two-col .feature-image img {
+      height: 300px;
+    }
+
+    /* Custom Solutions (dark) */
+    .custom {
+      background: var(--navy);
+      color: var(--white);
+      padding: 100px 0;
+    }
+
+    .custom .section-title {
+      color: var(--white);
+    }
+
+    .custom .section-desc {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .custom-header {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .custom-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .custom-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 280px;
+    }
+
+    .custom-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .custom-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .custom-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .custom-card h4 {
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .footer-socials a:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* ========== MOBILE MENU ========== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--navy);
+      z-index: 999;
+      padding: 100px 32px 40px;
+      flex-direction: column;
+      gap: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .mobile-menu .btn {
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .solutions-header,
+      .feature-row,
+      .feature-row.reverse,
+      .two-col,
+      .custom-header,
+      .custom-cards {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+
+      .feature-row {
+        gap: 32px;
+        margin-bottom: 60px;
+      }
+
+      .hero-image {
+        order: -1;
+      }
+
+      .hero-image img {
+        width: 340px;
+      }
+
+      .hero {
+        padding: 110px 0 60px;
+        min-height: auto;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .stats-card {
+        flex-direction: column;
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+
+      .feature-image img,
+      .monitoring-image img {
+        height: 260px;
+      }
+
+      .custom-card {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+        NEXUS
+      </a>
+
+      <div class="nav-links">
+        <a href="#why">Why Nexus</a>
+        <a href="#learn">Learn</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary">Get Started Today</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#why" onclick="closeMobile()">Why Nexus</a>
+    <a href="#learn" onclick="closeMobile()">Learn</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="#contact" class="btn btn-primary" onclick="closeMobile()">Get Started Today</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span></span>
+            Innovation. Precision
+          </div>
+          <h1>Security:<br>The Nexus Way</h1>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              Lets Get Started <i class="fas fa-arrow-right"></i>
+            </a>
+            <div class="hero-tagline">
+              <i class="fas fa-long-arrow-alt-right"></i>
+              Safeguard What Matters Most.<br>Unleash Innovation with Nexus Security.
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img 
+            src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=700&q=80" 
+            alt="Security drone"
+            width="480"
+            height="360"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DELIVERING SOLUTIONS ========== -->
+  <section id="why">
+    <div class="container">
+      <div class="solutions-header">
+        <h2 class="section-title">Delivering Security<br>Solutions</h2>
+        <p class="section-desc">
+          At Nexus, we prioritize your protection. Powered by cutting-edge technology and an unwavering commitment, we offer comprehensive private security solutions. Empowering you to safeguard your assets, loved ones, and find peace of mind. Experience the future of security with Nexus.
+        </p>
+      </div>
+
+      <!-- Unleash Innovation -->
+      <div class="feature-row">
+        <div class="feature-image drone">
+          <img 
+            src="https://images.unsplash.com/photo-1507582020474-9a35bbf15648?auto=format&fit=crop&w=600&q=75" 
+            alt="Advanced security drone"
+            width="560"
+            height="320"
+            loading="lazy"
+          />
+        </div>
+        <div class="feature-content">
+          <h3>Unleash Security Innovation</h3>
+          <p>
+            Stay steps ahead with Nexus. Our unwavering focus on innovation means state-of-the-art security solutions tailored to your needs. Trust our experts to equip your systems with the latest breakthroughs in surveillance, access control, and intrusion detection.
+          </p>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle"></i> Professional experts</li>
+            <li><i class="fas fa-check-circle"></i> State-of-the-art surveillance</li>
+            <li><i class="fas fa-check-circle"></i> Real-time access control</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Unrivalled Expertise -->
+      <div class="feature-row reverse">
+        <div class="feature-image">
+          <img 
+            src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=75" 
+            alt="Security professional on duty"
+            width="560"
+            height="340"
+            loading="lazy"
+          />
+        </div>
+        <div class="feature-content">
+          <h3>Unrivalled Expertise</h3>
+          <p>
+            With decades of experience in private security, our seasoned security professionals handle any challenge.
+          </p>
+          <p>
+            From personalised residential security to comprehensive commercial solutions or specialised event security, we leave no stone unturned in providing top-level protection.
+          </p>
+          <div class="stats-card">
+            <div class="stat-item">
+              <div class="label">Professionals</div>
+              <div class="value">1,000+</div>
+            </div>
+            <div class="stat-item">
+              <div class="label">Cities</div>
+              <div class="value">52+</div>
+            </div>
+            <div class="stat-item">
+              <div class="label">Families</div>
+              <div class="value">5,000+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MONITORING ========== -->
+  <section class="monitoring" id="learn">
+    <div class="container">
+      <h2 class="section-title">Swift Response,<br>Round-the-Clock Monitoring</h2>
+      <p class="section-desc">
+        Security concerns demand immediate attention. Our 24/7 monitoring center ensures every alert is addressed promptly. Count on our highly trained security personnel to swiftly respond, guaranteeing the safety of your premises and loved ones.
+      </p>
+      <div class="monitoring-image">
+        <img 
+          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=75" 
+          alt="24/7 security monitoring center"
+          width="700"
+          height="380"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTEGRATED + TRUSTED ========== -->
+  <section>
+    <div class="container">
+      <div class="two-col" style="margin-bottom: 80px;">
+        <div class="feature-image">
+          <img 
+            src="https://images.unsplash.com/photo-1558002038-1091a1661117?auto=format&fit=crop&w=600&q=75" 
+            alt="Smart security system on phone"
+            width="560"
+            height="300"
+            loading="lazy"
+          />
+        </div>
+        <div class="feature-content">
+          <h3>Seamlessly Integrated Security</h3>
+          <p>
+            Say goodbye to complexity. Nexus simplifies security management with one unified platform.
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Connect surveillance cameras, access control systems, and alarms effortlessly. Monitor and control your security from anywhere, anytime.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="feature-content">
+          <h3>Trusted and Reliable</h3>
+          <p>
+            Trust is our foundation. Nexus Security boasts a proven track record of excellence.
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Our top-notch service and unwavering commitment to ethics make us the trusted choice for individuals and businesses alike.
+          </p>
+        </div>
+        <div class="feature-image">
+          <img 
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=75" 
+            alt="Professional installing security system"
+            width="560"
+            height="300"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CUSTOM SOLUTIONS ========== -->
+  <section class="custom" id="contact">
+    <div class="container">
+      <div class="custom-header">
+        <h2 class="section-title">Custom Solutions,<br>Perfectly Aligned.</h2>
+        <p class="section-desc">
+          Your unique security needs deserve personalised solutions. We deliver tailor-made security that fits your requirements and budget.
+          <br><br>
+          Whether it's a comprehensive corporate facility system or a simple home surveillance setup, we work closely with you to create the perfect solution.
+        </p>
+      </div>
+
+      <div class="custom-cards">
+        <div class="custom-card">
+          <img 
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=75" 
+            alt="Facility surveillance team"
+            width="560"
+            height="280"
+            loading="lazy"
+          />
+          <div class="overlay">
+            <h4>Facility Surveillance</h4>
+          </div>
+        </div>
+        <div class="custom-card">
+          <img 
+            src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=75" 
+            alt="Home security professional"
+            width="560"
+            height="280"
+            loading="lazy"
+          />
+          <div class="overlay">
+            <h4>Simple Home Surveillance</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>Nexus © 2026 – All rights reserved</div>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const toggleIcon = mobileToggle.querySelector('i');
+
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      const isOpen = mobileMenu.classList.contains('open');
+      toggleIcon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      toggleIcon.className = 'fas fa-bars';
+      document.body.style.overflow = '';
+    }
+
+    // Close mobile menu on resize
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeMobile();
+    });
+
+    // Simple fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.feature-row, .two-col, .monitoring-image, .custom-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
